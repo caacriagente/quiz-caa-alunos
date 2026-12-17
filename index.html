@@ -59,9 +59,59 @@ button.op{width:100%;font-size:clamp(18px,5vw,26px)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:640px){.grelha{grid-template-columns:1fr}}
 </style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="tema-caa">
+/* Design CAA / Criagente: roxo + azul-marinho, formas quadradas, quadradinhos coloridos, letra Jost */
+:root{--roxo:#4E55A2;--navy:#1E2155;--azul:#1F86C7;--verde:#2E9A55;--laranja:#D4690A;--amarelo:#F7C614;--lilas:#B79AD9;--fundo:#EEF0FA;
+--c0:var(--azul);--c1:var(--laranja);--c2:var(--verde);--c3:var(--roxo);--bg:var(--roxo);--ink:var(--navy);--txt:var(--navy)}
+body{font-family:Jost,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--navy);padding-bottom:56px}
+.hero{position:relative;background:var(--roxo);color:#fff;padding:16px 20px 22px;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 22px) 100%,0 100%)}
+.hero .in{max-width:1100px;margin:0 auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.hero b{font-size:clamp(24px,5vw,34px);font-weight:800;letter-spacing:.01em}
+.hero span{opacity:.9;font-size:clamp(14px,2.6vw,17px)}
+.sq{display:flex;gap:6px;max-width:1100px;margin:10px auto 0}
+.sq i{display:block;width:14px;height:14px}
+.sq i:nth-child(1){background:var(--azul)}.sq i:nth-child(2){background:var(--verde)}.sq i:nth-child(3){background:var(--amarelo)}.sq i:nth-child(4){background:var(--laranja)}.sq i:nth-child(5){background:var(--lilas)}
+.rodape{position:fixed;left:0;right:0;bottom:0;background:var(--navy);color:#fff;font-size:14px;padding:10px 16px;display:flex;justify-content:space-between;gap:12px;z-index:5}
+.rodape span:last-child{opacity:.75}
+#app{padding-top:18px}
+h1{font-weight:800;color:var(--navy)}
+.sub{opacity:1;color:#4a4f7d}
+.card{border-radius:4px;border-top:8px solid var(--roxo);box-shadow:0 4px 0 rgba(30,33,85,.12),0 0 0 1px #dfe2f3;background:#fff}
+.card h2{color:var(--navy);font-weight:700}
+input,select{border:2px solid #c9cde6;border-radius:4px;font-family:inherit}
+input:focus,select:focus{outline:3px solid var(--lilas);border-color:var(--roxo)}
+button{font-family:inherit;border-radius:4px;background:var(--roxo);box-shadow:0 4px 0 var(--navy)}
+button:active{box-shadow:0 1px 0 var(--navy)}
+.btn-main{background:var(--amarelo);color:var(--navy)}
+.btn-link{background:none;color:var(--roxo);box-shadow:none;font-weight:500}
+.erro{color:#b3261e;font-weight:500}
+.pin{background:#fff;color:var(--navy);border:6px solid var(--roxo);border-radius:4px}
+.tempo{background:var(--roxo);color:#fff;border-radius:4px}
+.barra{background:#d5d9ef;border-radius:0;height:12px}
+.barra>i{background:var(--amarelo)}
+.pergunta{background:#fff;color:var(--navy);border-radius:4px;border-left:12px solid var(--roxo);text-align:left;box-shadow:0 0 0 1px #dfe2f3}
+.op{border-radius:4px;border-bottom:6px solid rgba(30,33,85,.35);box-shadow:none}
+.op.certa{outline:6px solid var(--navy)}
+.chip{background:#fff;color:var(--navy);border-radius:4px;box-shadow:0 0 0 1px #dfe2f3;border-left:6px solid var(--lilas)}
+.tab td{background:#fff;color:var(--navy)}.tab tr+tr td{border-top:3px solid var(--fundo)}
+.acoes button{background:var(--roxo);color:#fff}
+.res{border-radius:4px;color:#fff}.res.nada{background:#6b6f95}
+.podio div{border-radius:4px 4px 0 0;box-shadow:0 0 0 1px #dfe2f3}
+.podio .p1{background:var(--amarelo)}.podio .p2{background:#d5d9ef}.podio .p3{background:var(--lilas)}
+.qr{border-radius:4px;box-shadow:0 0 0 1px #dfe2f3}
+#toast{background:var(--navy);color:#fff;border-radius:4px}
+.grande{color:var(--navy)}
+.res .grande,.op .grande{color:#fff}
+@media (max-width:640px){.hero{padding:12px 16px 18px}}
+</style>
 </head>
 <body>
+<header class="hero"><div class="in"><b>Quiz do CAA</b><span>Centro de Apoio ao Aluno</span></div><div class="sq"><i></i><i></i><i></i><i></i><i></i></div></header>
 <div id="app"></div>
+<footer class="rodape"><span>CAA · Criagente</span><span>Aprender a jogar, jogar a aprender</span></footer>
 <div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -75,10 +125,14 @@ let S = { papel: null, pin: null, id: null, chave: null, codigo: '', url: '', st
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function run(fn, ...args) {
-  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }) });
-  const j = await r.json();
-  if (!j.ok) throw new Error(j.erro || 'Erro no servidor.');
-  return j.r;
+  // Tempo-limite: um pedido que fique pendurado não pode bloquear o jogo.
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), fn === 'estado' ? 8000 : 15000);
+  try {
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }), signal: ctl.signal });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.erro || 'Erro no servidor.');
+    return j.r;
+  } finally { clearTimeout(t); }
 }
 function guardar() { try { localStorage.setItem('quizcaa', JSON.stringify({ papel: S.papel, pin: S.pin, id: S.id, chave: S.chave, nome: S.nome })); } catch (e) {} }
 function limpar() { try { localStorage.removeItem('quizcaa'); } catch (e) {} }
@@ -89,7 +143,7 @@ const msg = e => (e && e.message ? e.message : String(e)).replace(/^Error: */, '
 function ecraInicio(erro) {
   S.papel = null; S.pin = null; S.st = null; S.sig = ''; S.parar = true;
   app.innerHTML = `
-    <div class="centro"><h1>Quiz do CAA</h1><p class="sub">Entra com o PIN que está no ecrã</p></div>
+    <div class="centro"><h1>Entra no jogo</h1><p class="sub">Escreve o PIN que está no ecrã</p></div>
     <div class="card">
       <input id="pin" inputmode="numeric" maxlength="6" placeholder="PIN do jogo" autocomplete="off" value="${esc(PIN_INICIAL)}">
       <input id="nome" maxlength="16" placeholder="O teu nome" autocomplete="off">
@@ -155,7 +209,7 @@ function ecraEscolherQuiz(lista) {
 }
 
 /* ---------- Ciclo de polling ---------- */
-let LOOP = 0;
+let LOOP = 0, FALHAS = 0;
 function iniciar() {
   S.parar = false; S.sig = ''; S.st = null; S.busy = false;
   app.innerHTML = '<div class="centro grande" style="margin:auto">A ligar…</div>';
@@ -167,14 +221,15 @@ async function poll(tok) {
     S.busy = true;
     try {
       const st = await run('estado', S.pin, S.papel, S.id, S.chave);
-      S.busy = false;
+      S.busy = false; FALHAS = 0;
       if (tok !== LOOP) return;
       if (st.erro) { S.parar = true; limpar(); ecraInicio(st.erro === 'nao-existe' ? 'Este jogo já não existe.' : 'Saíste do jogo.'); return; }
       st._recv = performance.now();
       S.st = st; desenhar();
-    } catch (e) { S.busy = false; aviso('Ligação instável…'); }
+    } catch (e) { S.busy = false; FALHAS++; if (FALHAS > 1) aviso('Ligação instável…'); }
   }
-  setTimeout(() => poll(tok), S.papel === 'host' ? 1200 : 1800 + Math.random() * 500);
+  const espera = (S.papel === 'host' ? 1500 : 2000 + Math.random() * 900) + Math.min(FALHAS, 5) * 1000 + (document.hidden ? 3000 : 0);
+  setTimeout(() => poll(tok), espera);
 }
 setInterval(() => {
   const st = S.st; if (!st || st.estado !== 'pergunta' || !st.q) return;
@@ -289,7 +344,7 @@ function desenharJogador(st) {
 async function responder(i, k) {
   S.respondi = i; S.sig = ''; desenharJogador(Object.assign({}, S.st, { eu: Object.assign({}, S.st.eu, { respondeu: true }) }));
   try {
-    const r = await run('responder', S.pin, S.id, k);
+    let r; try { r = await run('responder', S.pin, S.id, k); } catch (e1) { await new Promise(z => setTimeout(z, 800)); r = await run('responder', S.pin, S.id, k); }
     if (r && r.erro && r.erro !== 'nao-existe') aviso(r.erro);
   } catch (e) { aviso('Não foi possível enviar. Tenta outra vez.'); S.respondi = -1; S.sig = ''; }
 }
